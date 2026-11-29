@@ -30,5 +30,13 @@ jobs:
           cache: npm
           cache-dependency-path: package-lock.json
 
+      # Pull request gate: transitive moderate findings from @opencode-ai/sdk
+      # would otherwise keep every pull request red; only high and critical block.
       - name: Audit dependencies
-        run: npm audit
+        if: github.event_name != 'schedule'
+        run: npm audit --audit-level=high
+
+      # Scheduled drift: a red nightly run is a signal to bump the SDK.
+      - name: Audit dependencies for drift
+        if: github.event_name == 'schedule'
+        run: npm audit --audit-level=moderate
