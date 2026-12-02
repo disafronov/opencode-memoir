@@ -5,6 +5,8 @@ The plugin launches the installed `memoir-mcp` console script as a project-scope
 remote MCP server and automatically captures completed conversations into
 Memoir's Git-versioned memory.
 
+**DEPRECATED**. Will receive only dependency updates. Use [opencode2-memoir](https://github.com/disafronov/opencode2-memoir) with OpenCode 2.
+
 ## Install
 
 Prerequisite: install the Memoir CLI and MCP server first:
@@ -157,4 +159,4 @@ Releases are fully automated — no manual `npm version` or `npm publish`.
 2. On push to `main`, `.github/workflows/semantic.yml` runs [semantic-release](https://semantic-release.gitbook.io/)
 3. The new tag triggers `.github/workflows/publish-npm.yml`, which builds and runs `npm publish --provenance`
 
-<!-- refactor: deps 2 -->
+<!-- refactor: deps 3 -->
