@@ -1,3 +1,9 @@
+## [3.3.13](https://github.com/disafronov/opencode-memoir/compare/v3.3.12...v3.3.13) (2026-12-02)
+
+### Code Refactoring
+
+* deps & DEPRECATION ([1f6adb2](https://github.com/disafronov/opencode-memoir/commit/1f6adb2bbf25260b095e131ae1ed9eb6f5400fd5))
+
 ## [3.3.12](https://github.com/disafronov/opencode-memoir/compare/v3.3.11...v3.3.12) (2026-11-18)
 
 ### Code Refactoring
