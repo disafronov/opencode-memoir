@@ -53,13 +53,38 @@ jobs:
             ${{ vars.SEMANTIC_RELEASE_IMAGE || 'ghcr.io/disafronov/semantic-release' }}:${{ vars.SEMANTIC_RELEASE_TAG || 'latest' }} \
             --validate --base-branch "${{ github.base_ref }}"
 
-      - name: Upload validation diff
+      - name: Show validation diff
+        id: validation-diff
         if: always()
+        shell: bash
+        run: |
+          diff=validation-artifacts/release.diff
+          echo "upload=false" >> "$GITHUB_OUTPUT"
+          if [[ ! -s "$diff" ]]; then
+            exit 0
+          fi
+
+          # Reserve space for Markdown framing within the 1 MiB step summary limit.
+          size=$(wc -c < "$diff")
+          if (( size > 1048576 - 256 )); then
+            echo "upload=true" >> "$GITHUB_OUTPUT"
+            echo "Validation diff exceeds the 1 MiB summary limit (including Markdown framing). See the semantic-validation-diff artifact, retained for 7 days." >> "$GITHUB_STEP_SUMMARY"
+          else
+            {
+              printf '%s\n' '## Semantic release validation diff' '```diff'
+              cat "$diff"
+              printf '\n%s\n' '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload oversized validation diff
+        if: always() && steps.validation-diff.outputs.upload == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: semantic-validation-diff-${{ github.event.pull_request.number }}
           path: validation-artifacts/release.diff
-          if-no-files-found: ignore
+          if-no-files-found: error
+          retention-days: 7
 
 
   release:

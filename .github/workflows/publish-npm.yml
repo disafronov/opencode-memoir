@@ -69,6 +69,7 @@ jobs:
         with:
           node-version: 24  # npm 11+ required for OIDC
           registry-url: "https://registry.npmjs.org"
+          cache: npm
 
       - name: Upgrade npm for OIDC support
         run: npm install -g npm@latest
