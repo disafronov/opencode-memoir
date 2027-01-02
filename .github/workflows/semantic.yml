@@ -28,7 +28,7 @@ env:
 jobs:
   validate:
     name: "Validate"
-    runs-on: ${{ vars.RUNNER_LABEL || (github.event.repository.private && vars.RUNNER_LABEL_PRIVATE) || 'ubuntu-latest' }}
+    runs-on: ${{ (github.event.repository.private && vars.RUNNER_LABEL) || 'ubuntu-latest' }}
     # Runs when: non-draft pull_request targeting main or rc
     if: github.event_name == 'pull_request' && !github.event.pull_request.draft
     permissions:
@@ -91,7 +91,7 @@ jobs:
 
   release:
     name: "Release"
-    runs-on: ${{ vars.RUNNER_LABEL || (github.event.repository.private && vars.RUNNER_LABEL_PRIVATE) || 'ubuntu-latest' }}
+    runs-on: ${{ (github.event.repository.private && vars.RUNNER_LABEL) || 'ubuntu-latest' }}
     # Skip technical release pushes; run maintenance only on main.
     if: >-
       (

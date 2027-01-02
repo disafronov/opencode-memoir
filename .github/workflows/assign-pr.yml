@@ -19,7 +19,7 @@ jobs:
   assign:
     name: Assign repository maintainer
     if: ${{ github.event.pull_request.assignees[0] == null }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ (github.event.repository.private && vars.RUNNER_LABEL) || 'ubuntu-latest' }}
 
     steps:
       - name: Assign PR

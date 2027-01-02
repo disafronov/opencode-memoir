@@ -8,6 +8,7 @@ name: Publish to npm
 
 jobs:
   validate:
+    if: ${{ !github.event.repository.private }}
     name: Validate
     runs-on: ubuntu-latest
     permissions:
